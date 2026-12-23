@@ -20,7 +20,8 @@
 
 ```text
 Прочитай INSTALL.md в папке business-agent-harness (вот путь: …).
-Покажи, что изменится в моих папках. Ничего не записывай, пока я не соглашусь.
+Покажи, что изменится в моих папках и что спорит с моими правилами и навыками.
+Ничего не записывай, пока я не соглашусь.
 ```
 
 После установки откройте новый чат:
@@ -62,6 +63,8 @@ flowchart TD
 | «Подключи папку как проект» | [add-project](skills/add-project/SKILL.md) |
 | «Разбери встречу» | [meeting-notes](skills/meeting-notes/SKILL.md) |
 | «Подготовь статус» | [weekly-status](skills/weekly-status/SKILL.md) |
+| «Передай дела коллеге» | [handoff](skills/handoff/SKILL.md) |
+| «Сделай из этого навык» | [make-skill](skills/make-skill/SKILL.md) |
 | «Проверь связи» | [check-context](skills/check-context/SKILL.md) |
 | «Подготовь договор», «сравни редакции» | [contract-prep](skills/contract-prep/SKILL.md) |
 | «Сделай КП для клиента» | [commercial-offer](skills/commercial-offer/SKILL.md) |

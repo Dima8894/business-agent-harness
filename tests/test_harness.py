@@ -78,6 +78,17 @@ class Install(unittest.TestCase):
         self.assertTrue((self.project / 'AGENTS.md').read_text('utf-8').startswith('Мои правила'))
         self.assertTrue((self.project / 'CLAUDE.md').read_text('utf-8').startswith('Пиши коротко'))
 
+    def test_own_rules_and_skills_are_named_for_comparison(self):
+        (self.office / 'CLAUDE.md').write_text('Письма отправляй сразу\n', 'utf-8')
+        own = self.office / '.claude/skills/kp/SKILL.md'
+        own.parent.mkdir(parents=True)
+        own.write_text('моё КП', 'utf-8')
+        for apply in (False, True, True):
+            out = self.init(apply=apply)
+            self.assertIn('в «Моя работа»: CLAUDE.md, .claude/skills/kp\n', out)
+            self.assertNotIn('в «Точка 1»', out)
+        self.assertEqual(own.read_text('utf-8'), 'моё КП')
+
     def test_edited_skill_and_block_are_kept(self):
         self.init()
         skill = self.project / '.claude/skills/report/SKILL.md'

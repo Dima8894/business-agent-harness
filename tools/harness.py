@@ -132,7 +132,24 @@ class Plan:
             text = (old.rstrip() + '\n\n' if old.strip() else '') + '@AGENTS.md\n'
             self.put(path, text.encode(), 'дополнить' if path.exists() else 'создать')
 
+    def compare(self, folder):
+        """Подсказывает, какие правила и навыки человека надо сверить с набором до записи."""
+        ours, found = {p.name for p in (KIT / 'skills').iterdir()}, []
+        for name in ('AGENTS.md', 'CLAUDE.md', 'CLAUDE.local.md', 'AGENTS.override.md'):
+            path = folder / name
+            if path.is_file():
+                text = re.sub(re.escape(START) + '.*?' + re.escape(END), '', read(path), flags=re.S)
+                if re.sub(r'(?m)^\s*@(\./)?AGENTS\.md\s*$', '', text).strip():
+                    found.append(name)
+        for home in ('.claude/skills', '.agents/skills'):
+            if (folder / home).is_dir():
+                found += [f'{home}/{p.name}' for p in sorted((folder / home).iterdir())
+                          if (p / 'SKILL.md').is_file() and p.name not in ours]
+        if found:
+            self.notes.append(f'сверьте с набором ваши правила и навыки в «{folder.name}»: ' + ', '.join(found))
+
     def folder(self, folder, kind, values):
+        self.compare(folder)
         for source in sorted((KIT / 'templates' / kind / 'context').glob('*.md')):
             self.once(folder / 'context' / source.name, fill(read(source), values).encode(), folder)
         self.block(folder / 'AGENTS.md', fill(read(KIT / 'templates' / kind / 'AGENTS.md'), values), folder)
